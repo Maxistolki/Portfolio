@@ -16,7 +16,7 @@
   function onScroll(){
     var y = window.scrollY;
     nav.classList.toggle('scrolled', y > 40);
-    if(!reduce && y < window.innerHeight){ heroBg.style.transform = 'translateY(' + (y * 0.25) + 'px)'; }
+    
     ticking = false;
   }
   window.addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});

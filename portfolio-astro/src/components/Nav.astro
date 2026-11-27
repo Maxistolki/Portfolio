@@ -1,0 +1,17 @@
+---
+const links = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#personal', label: 'Personal' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+<header class="nav" id="nav">
+  <a href="#inicio" class="logo">&lt; Máximo Stolkiner /&gt;</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="menu">
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+</header>

@@ -1,0 +1,16 @@
+---
+import { contacto } from '../data/proyectos';
+---
+<section id="contacto">
+  <div class="wrap center">
+    <div class="eyebrow reveal">// 04</div>
+    <h2 class="reveal" style="--d:.1s">¿Trabajamos juntos?</h2>
+    <p class="lead reveal" style="--d:.2s">
+      Estoy abierto a colaboraciones, prácticas y proyectos de videojuegos.<br />Escríbeme.
+    </p>
+    <div class="contact-links reveal" style="--d:.3s">
+      <a class="btn primary" href={`mailto:${contacto.email}`}>{contacto.email}</a>
+      {contacto.redes.map((r) => <a class="btn ghost" href={r.href} target="_blank" rel="noopener">{r.label}</a>)}
+    </div>
+  </div>
+</section>

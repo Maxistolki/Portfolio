@@ -1,0 +1,20 @@
+---
+interface Props { simple?: boolean }
+const { simple = false } = Astro.props;
+const todos = [
+  { href: '/#inicio', label: 'Inicio' },
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#personal', label: 'Personal' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+const links = simple ? todos.filter((l) => ['Proyectos', 'Contacto'].includes(l.label)) : todos;
+---
+<header class="nav" id="nav">
+  <a href="/#inicio" class="logo">&lt; Máximo Stolkiner /&gt;</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul id="menu">
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+</header>

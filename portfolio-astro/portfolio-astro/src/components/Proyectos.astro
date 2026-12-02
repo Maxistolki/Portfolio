@@ -1,0 +1,35 @@
+---
+import { proyectos } from '../data/proyectos.js';
+---
+<section id="proyectos">
+  <div class="wrap">
+    <div class="eyebrow reveal">// 02 <em>proyectos_en_equipo</em></div>
+    <h2 class="reveal" style="--d:.1s">Proyectos Académicos</h2>
+    <p class="lead reveal" style="--d:.2s">
+      Trabajos realizados en contexto académico, tanto solo como en equipos multidisciplinarios. Cada uno con mi rol, aportación concreta y stack de herramientas.
+    </p>
+    <div class="bar reveal" style="--d:.3s"></div>
+
+    <div class="projects">
+      {proyectos.map((p, i) => (
+        <a
+          href={`/proyectos/${p.slug}`}
+          class={`proj reveal ${p.wide ? 'wide zoom' : i % 2 ? 'right' : 'left'}`}
+        >
+          <div class="thumb">
+            <span class="badge">● {p.badge}</span>
+            <img src={p.imagen} alt={p.titulo} loading="lazy" onerror="this.style.display='none'" />
+          </div>
+          <div class="body">
+            <span class="meta">{p.meta}</span>
+            <h3>{p.titulo}</h3>
+            <p>{p.descripcion}</p>
+            <div class="role"><b>MI ROL</b>{p.rol}</div>
+            <div class="stack">{p.stack.map((s) => <span class="chip c-p">{s}</span>)}</div>
+            <span class="link-btn">Ver caso de estudio →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,95 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { proyectos } from '../../data/proyectos.js';
+
+export function getStaticPaths() {
+  return proyectos.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, i, siguiente: proyectos[(i + 1) % proyectos.length] },
+  }));
+}
+
+const { p, i, siguiente } = Astro.props;
+const pad = (n) => String(n).padStart(2, '0');
+---
+<Layout title={`${p.titulo} — Máximo Stolkiner`} description={p.descripcion}>
+  <Nav simple />
+  <main class="detalle">
+    <div class="wrap">
+      <a href="/#proyectos" class="back">← Volver a proyectos</a>
+
+      <header class="d-head">
+        <span class="d-meta">{p.meta}</span>
+        <h1>{p.titulo}</h1>
+        <div class="d-row">
+          <div class="stack">{p.stack.map((s) => <span class="chip c-mute">{s}</span>)}</div>
+          <span class="count">{pad(i + 1)} / {pad(proyectos.length)}</span>
+        </div>
+      </header>
+
+      <div class="d-hero"><img src={p.imagen} alt={p.titulo} /></div>
+
+      <section class="d-intro">
+        <div>
+          <div class="eyebrow">// SOBRE EL PROYECTO</div>
+          <h2>La experiencia</h2>
+          <p class="d-lead">{p.descripcion}</p>
+          <hr />
+          <div class="eyebrow">// MI ROL &amp; APORTACIÓN</div>
+          <p class="d-rol">{p.rol}</p>
+        </div>
+        <aside class="ficha">
+          <div class="eyebrow">FICHA DEL PROYECTO</div>
+          <dl>
+            <dt>CONTEXTO</dt><dd>{p.contexto}</dd>
+            <dt>HERRAMIENTAS</dt><dd class="mono">{p.stack.join(' / ')}</dd>
+          </dl>
+          <small>Máximo Stolkiner</small>
+        </aside>
+      </section>
+
+      {p.aportes.length > 0 && (
+        <section class="d-aportes">
+          <div class="eyebrow">// DESARROLLO &amp; APORTES</div>
+          <h2>Detrás de la experiencia</h2>
+          <p class="d-lead">Un recorrido por mi trabajo de diseño, programación y documentación del proyecto.</p>
+
+          {p.aportes.map((a, n) => (
+            <article class="aporte">
+              <div>
+                <div class="eyebrow">{pad(n + 1)} / {a.area}</div>
+                <h3>{a.titulo}</h3>
+                <p>{a.texto}</p>
+                {a.foco && (<><div class="foco-l">EN FOCO</div><p>{a.foco}</p></>)}
+              </div>
+              <div class="video-card">
+                <div class="eyebrow">VIDEO DEL APORTE</div>
+                {a.video ? (
+                  <video src={a.video} controls playsinline preload="metadata"></video>
+                ) : (
+                  <div class="ph">
+                    <span class="circle"></span>
+                    <b>VIDEO POR INCORPORAR</b>
+                    <p>{a.videoDesc}</p>
+                    <small>Sin clip adjunto · Espacio reservado</small>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
+
+      <nav class="d-next">
+        <div>
+          <div class="eyebrow">SIGUIENTE PROYECTO</div>
+          <a href={`/proyectos/${siguiente.slug}`}>{siguiente.titulo} →</a>
+        </div>
+        <a href="/#proyectos" class="back">← Todos los proyectos</a>
+      </nav>
+    </div>
+  </main>
+  <Footer />
+</Layout>

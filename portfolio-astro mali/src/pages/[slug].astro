@@ -1,9 +1,9 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Nav from '../../components/Nav.astro';
-import Footer from '../../components/Footer.astro';
-import { proyectos, slugify, contacto } from '../../data/proyectos';
-import { detalles } from '../../data/detalles';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { proyectos, slugify, contacto } from '../data/proyectos';
+import { detalles } from '../data/detalles';
 
 export function getStaticPaths() {
   return proyectos.map((p, i) => ({

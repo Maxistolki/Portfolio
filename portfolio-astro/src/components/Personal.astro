@@ -1,5 +1,6 @@
 ---
 import { personales } from '../data/proyectos';
+import Chip from './Chip.astro';
 const destacado = personales.find((p) => p.destacado);
 const resto = personales.filter((p) => !p.destacado);
 ---
@@ -33,7 +34,7 @@ const resto = personales.filter((p) => !p.destacado);
             <span class="chip c-p" style="align-self:flex-start">PERSONAL</span>
             <h3>{p.titulo}</h3>
             <p>{p.descripcion}</p>
-            <div class="stack">{p.stack.map((s) => <span class="chip c-p">{s}</span>)}</div>
+            <div class="stack">{p.stack.map((s) => <Chip name={s} />)}</div>
             <span class="link-btn">Ver proyecto →</span>
           </div>
         </a>

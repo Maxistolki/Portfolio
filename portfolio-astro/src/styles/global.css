@@ -229,3 +229,9 @@ a.feature .in{order:1;max-width:none;justify-content:center}
   a.feature{grid-template-columns:1fr}
   a.feature img{order:0;min-height:220px}
 }
+/* color de cada tecnología */
+.chip.tech{
+  color:var(--c);
+  border-color:color-mix(in srgb,var(--c) 40%,transparent);
+  background:color-mix(in srgb,var(--c) 10%,transparent);
+}

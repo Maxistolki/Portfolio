@@ -1,0 +1,24 @@
+---
+const { name } = Astro.props;
+
+// Color de cada tecnología (la clave va en minúsculas)
+const colores = {
+  'unity': '#d4d4d8',
+  'c#': '#b565b8',
+  'trello': '#38a3f5',
+  'js': '#f7df1e',
+  'json': '#9ca3af',
+  'blender': '#ff8a1f',
+  'godot': '#478cbf',
+  'gdscript': '#6ea8d6',
+  'unreal': '#94a3b8',
+  'blueprints': '#3b82f6',
+  'aseprite': '#6cb5d4',
+  'figma': '#f24e1e',
+  'gdd': '#00ff88',
+  'prototipado': '#2dd4bf',
+  'pixelart': '#ff7ab6',
+};
+const color = colores[name.toLowerCase()] ?? '#a78bfa'; // las que no estén en la lista quedan violetas
+---
+<span class="chip tech" style={`--c:${color}`}>{name}</span>

@@ -1,5 +1,6 @@
 ---
 import { proyectos } from '../data/proyectos.js';
+import {Chip} from './Chip.astro'
 ---
 <section id="proyectos">
   <div class="wrap">
@@ -25,7 +26,7 @@ import { proyectos } from '../data/proyectos.js';
             <h3>{p.titulo}</h3>
             <p>{p.descripcion}</p>
             <div class="role"><b>MI ROL</b>{p.rol}</div>
-            <div class="stack">{p.stack.map((s) => <span class="chip c-p">{s}</span>)}</div>
+            <div class="stack">{p.stack.map((s) => <Chip name={s} />)}</div>
             <span class="link-btn">Ver caso de estudio →</span>
           </div>
         </a>

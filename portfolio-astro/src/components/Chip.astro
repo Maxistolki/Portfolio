@@ -3,21 +3,21 @@ const { name } = Astro.props;
 
 // Color de cada tecnología (la clave va en minúsculas)
 const colores = {
-  'unity': '#d4d4d8',
-  'c#': '#b565b8',
-  'trello': '#38a3f5',
-  'js': '#f7df1e',
-  'json': '#9ca3af',
-  'blender': '#ff8a1f',
+  'unity': '#00FF88',
+  'c#': '#7B2FFF',
+  'trello': '#00FF88',
+  'js': '#7B2FFF',
+  'json': '#7B2FFF',
+  'blender': '#FF6B00',
   'godot': '#478cbf',
   'gdscript': '#6ea8d6',
   'unreal': '#94a3b8',
   'blueprints': '#3b82f6',
-  'aseprite': '#6cb5d4',
-  'figma': '#f24e1e',
-  'gdd': '#00ff88',
-  'prototipado': '#2dd4bf',
-  'pixelart': '#ff7ab6',
+  'aseprite': '#FF6B00',
+  'figma': '#FF6B00',
+  'gdd': '#00FF88',
+  'prototipado': '#00FF88',
+  'pixelart': '#FF6B00',
 };
 const color = colores[name.toLowerCase()] ?? '#a78bfa'; // las que no estén en la lista quedan violetas
 ---

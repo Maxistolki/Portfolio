@@ -20,7 +20,7 @@ const resto = personales.filter((p) => !p.destacado);
           <div class="stack"><span class="chip c-p">PROYECTO PROPIO</span><small>{destacado.meta}</small></div>
           <h3>{destacado.titulo}</h3>
           <p>{destacado.descripcion}</p>
-          <div class="stack">{destacado.stack.map((s) => <span class="chip c-p">{s}</span>)}</div>
+          <div class="stack">{destacado.stack.map((s) => <Chip name={s} />)}</div>
           <span class="link-btn p">Ver proyecto →</span>
         </div>
       </a>
